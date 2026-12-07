@@ -1,24 +1,23 @@
-import { useRef } from 'react';
 import Nav from './components/Nav.jsx';
 import Hero from './sections/Hero.jsx';
 import Projects from './sections/Projects.jsx';
 import Skills from './sections/Skills.jsx';
 import About from './sections/About.jsx';
+import Experience from './sections/Experience.jsx';
+import Education from './sections/Education.jsx';
 import Contact from './sections/Contact.jsx';
-import useReveal from './lib/useReveal.js';
 
 export default function App() {
-  const rootRef = useRef(null);
-  useReveal(rootRef);
-
   return (
-    <div ref={rootRef}>
+    <div>
       <Nav />
       <main>
         <Hero />
+        <About />
+        <Experience />
         <Projects />
         <Skills />
-        <About />
+        <Education />
         <Contact />
       </main>
     </div>

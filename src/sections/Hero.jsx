@@ -1,98 +1,55 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+function motionPreference() {
+  return typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 export default function Hero() {
-  const heroRef = useRef(null);
+  const videoRef = useRef(null);
+  const [motionAllowed, setMotionAllowed] = useState(motionPreference);
 
-  // Cursor-following spotlight. Restrained, ambient — not animated starfield.
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let raf = 0;
-    let mx = 50;
-    let my = 30;
-    const onMove = (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      if (Number.isFinite(x) && Number.isFinite(y)) {
-        mx = Math.max(0, Math.min(100, x));
-        my = Math.max(0, Math.min(100, y));
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => {
-          el.style.setProperty('--mx', `${mx}%`);
-          el.style.setProperty('--my', `${my}%`);
-        });
-      }
-    };
-    el.addEventListener('pointermove', onMove);
-    return () => {
-      el.removeEventListener('pointermove', onMove);
-      cancelAnimationFrame(raf);
-    };
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPreference = () => setMotionAllowed(!preference.matches);
+    preference.addEventListener('change', syncPreference);
+    return () => preference.removeEventListener('change', syncPreference);
   }, []);
 
+  useEffect(() => {
+    if (motionAllowed) videoRef.current?.play().catch(() => {});
+    else videoRef.current?.pause();
+  }, [motionAllowed]);
+
   return (
-    <section className="hero" ref={heroRef}>
-      <div className="hero__spotlight" aria-hidden="true" />
-      <div className="container">
-        <div className="hero__eyebrow eyebrow">
-          <span className="dot" />
-          <span>Open to opportunities · 2026</span>
-        </div>
-
-        <h1 className="hero__title">
-          Engineer by training.<br />
-          <em>Builder</em> by choice.
+    <section className="hero" aria-labelledby="hero-title">
+      <video
+        ref={videoRef}
+        className="hero__video"
+        src="https://designerstephen.github.io/public-assets/videos/serene-art-hero.mp4"
+        autoPlay={motionAllowed}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
+      <div className="hero__overlay" aria-hidden="true" />
+      <div className="hero__content">
+        <p className="hero__eyebrow hero-enter hero-enter--heading">Suyash Pawar <span aria-hidden="true">/</span> Full Stack Developer</p>
+        <h1 className="hero__title hero-enter hero-enter--heading" id="hero-title">
+          Full-stack work,<br /><em>from API to interface</em>
         </h1>
-
-        <p className="hero__lede">
-          I&apos;m Suyash — an IT engineer and MERN-stack developer who cares
-          about how software feels. I design and ship thoughtful web products,
-          from machine-learning experiments to tools that quietly do their job.
+        <p className="hero__lede hero-enter hero-enter--description">
+          I build product features across TypeScript and Node.js services,
+          PostgreSQL data, realtime workflows, and React interfaces.
         </p>
-
-        <div className="hero__meta" aria-label="At a glance">
-          <div>
-            <span className="label">Based in</span>
-            <span className="value">Mumbai, India</span>
-          </div>
-          <div>
-            <span className="label">Focus</span>
-            <span className="value">Full-stack · Product · ML</span>
-          </div>
-          <div>
-            <span className="label">Currently</span>
-            <span className="value">
-              Building <span className="now">●</span>
-            </span>
-          </div>
-        </div>
-
-        <div>
-          <a href="#work" className="hero__cta">
-            <span>See selected work</span>
-            <svg
-              className="arrow"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 13L13 3M13 3H5.5M13 3V10.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
-          <a href="#contact" className="hero__secondary">
-            Or just say hello →
-          </a>
+        <div className="hero__actions hero-enter hero-enter--actions">
+          <a href="#work" className="button button--dark">Explore projects <span aria-hidden="true">↘</span></a>
+          <a href={`${import.meta.env.BASE_URL}resume.pdf`} className="hero__resume" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <div className="hero__foot" aria-hidden="true"><span>Selected work and experience</span><span>Scroll to explore ↓</span></div>
     </section>
   );
 }

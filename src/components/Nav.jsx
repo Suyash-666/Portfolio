@@ -1,14 +1,15 @@
+import { useState } from 'react';
 import Logo from './Logo.jsx';
-import ThemeToggle from './ThemeToggle.jsx';
 
 const LINKS = [
-  { href: '#work', label: 'Work' },
-  { href: '#skills', label: 'Skills' },
   { href: '#about', label: 'About' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#work', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ];
 
 export default function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <header className="nav" id="top">
       <div className="container nav__inner">
@@ -20,33 +21,27 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-          <ThemeToggle />
-          <a
-            href="mailto:sp4367475@gmail.com"
-            className="nav__cta"
-            aria-label="Email Suyash"
+        <div className="nav__actions">
+          <a href="#work" className="nav__cta">View projects <span aria-hidden="true">↘</span></a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <span>Get in touch</span>
-            <svg
-              className="arrow"
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 11L11 3M11 3H4.5M11 3V9.5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              {menuOpen ? <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.5" /> : <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" />}
             </svg>
-          </a>
+          </button>
         </div>
       </div>
+      <nav className="mobile-menu" id="mobile-navigation" aria-label="Mobile primary" hidden={!menuOpen}>
+        {LINKS.map((link) => (
+          <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</a>
+        ))}
+      </nav>
     </header>
   );
 }

@@ -4,8 +4,12 @@ const STORAGE_KEY = 'sp-theme';
 
 function getInitial() {
   if (typeof window === 'undefined') return 'system';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark') return stored;
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return stored;
+  } catch {
+    /* Use the operating system preference when storage is unavailable. */
+  }
   return 'system';
 }
 
@@ -37,7 +41,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      className="nav__cta"
+      className="theme-toggle"
       onClick={() => setMode(next)}
       aria-label={`Theme: ${label}. Click to switch.`}
       title={`Theme: ${label}`}
