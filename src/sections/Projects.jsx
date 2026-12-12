@@ -38,6 +38,50 @@ const PROJECTS = [
       { label: 'GitHub', href: 'https://github.com/Suyash-666/video-calling' },
     ],
   },
+  {
+    title: 'WindSight',
+    subtitle: 'UK Wind Forecast Accuracy Dashboard',
+    year: '2026',
+    lead: 'Compares January 2026 Elexon BMRS wind generation forecasts with actual generation.',
+    specs: [
+      ['Reports', 'MAE, RMSE, and forecast bias, including accuracy by lead time'],
+      ['Matched hours', '744'],
+      ['Mean absolute error', '2,142.12 MW'],
+      ['Forecast bias', '+1,851.90 MW'],
+    ],
+    stack: ['React', 'TypeScript', 'Vite', 'Recharts', 'Python', 'FastAPI', 'Pandas', 'NumPy', 'Elexon BMRS API', 'Docker Compose', 'Nginx'],
+    links: [
+      { label: 'Live project', href: 'https://wind-sight-zeta.vercel.app/' },
+      { label: 'GitHub', href: 'https://github.com/Suyash-666/WindSight' },
+    ],
+  },
+  {
+    title: 'ML Healthcare System',
+    subtitle: 'Care Pathway Recommendations',
+    year: '2024',
+    lead: 'A recommendation engine that suggests care pathways from patient symptoms.',
+    specs: [
+      ['Covers', 'Data, model, API, and interface'],
+    ],
+    stack: ['Python', 'Flask', 'scikit-learn', 'Tailwind'],
+    links: [
+      { label: 'Live project', href: 'https://medical-recommendation-system-f037.onrender.com' },
+    ],
+  },
+  {
+    title: 'Expense Tracker',
+    subtitle: 'Personal Finance Dashboard',
+    year: '2024',
+    lead: 'A personal finance app for categorized spending and monthly trends.',
+    specs: [
+      ['Tracks', 'Categorized spending and monthly trends'],
+      ['Interface', 'A dashboard for tracking expenses'],
+    ],
+    stack: ['React', 'Firebase', 'Charts', 'PWA'],
+    links: [
+      { label: 'Live project', href: 'https://suyash-666.github.io/finance-tracker/' },
+    ],
+  },
 ];
 
 export default function Projects() {
