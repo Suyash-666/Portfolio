@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Logo from './Logo.jsx';
 
 const LINKS = [
@@ -10,19 +10,43 @@ const LINKS = [
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
+  const [active, setActive] = useState('');
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const targets = LINKS.map((link) => document.querySelector(link.href)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="nav" id="top">
+    <header className={`nav${stuck ? ' nav--stuck' : ''}`} id="top">
       <div className="container nav__inner">
         <Logo />
         <nav className="nav__links" aria-label="Primary">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav__link">
+            <a key={l.href} href={l.href} className="nav__link" aria-current={active === l.href ? 'true' : undefined}>
               {l.label}
             </a>
           ))}
         </nav>
         <div className="nav__actions">
-          <a href="#work" className="nav__cta">View projects <span aria-hidden="true">↘</span></a>
+          <a href={`${import.meta.env.BASE_URL}resume.pdf`} className="nav__cta" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
           <button
             type="button"
             className="menu-toggle"

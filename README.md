@@ -7,8 +7,9 @@ Single-page portfolio for Suyash Pawar, a full-stack developer.
 - Vite + React 19
 - Plain CSS with custom properties
 - Instrument Serif display type and Inter interface type
-- Full-bleed hosted hero video with a solid-color fallback
-- System, light, and dark theme preference
+- One fixed full-screen hero film behind the whole page, with an animated aurora fallback
+- Scroll-linked veil, hero exit, progress bar, reveal-on-scroll, count-up stats, cursor spotlight, and tech ticker (no animation library)
+- Dark glass design; reduced-motion preferences are respected
 
 The resume is served from `public/resume.pdf` at `/resume.pdf`.
 

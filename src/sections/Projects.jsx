@@ -1,3 +1,5 @@
+import { Reveal } from '../components/motion.jsx';
+
 const PROJECTS = [
   {
     name: 'SYNC — AI-Powered Academic Productivity Platform',
@@ -22,13 +24,19 @@ const PROJECTS = [
 
 function ProjectLinks({ project }) {
   const links = [
-    { label: project.liveLabel ?? 'Live project', href: project.href },
+    { label: 'Live project', href: project.href },
     ...(project.extraLinks ?? []),
   ];
   return (
     <div className="project__links">
-      {links.map((link) => (
-        <a href={link.href} key={link.href} target="_blank" rel="noopener noreferrer">
+      {links.map((link, index) => (
+        <a
+          href={link.href}
+          key={link.href}
+          className={index === 0 ? 'button' : 'button button--ghost'}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {link.label}<span aria-hidden="true">↗</span>
         </a>
       ))}
@@ -38,40 +46,30 @@ function ProjectLinks({ project }) {
 
 export default function Projects() {
   return (
-    <section className="section section--projects" id="work" aria-labelledby="work-title">
+    <section className="section" id="work" aria-labelledby="work-title">
       <div className="container">
-        <div className="section__heading-row">
+        <Reveal className="section__heading-row">
           <div>
             <p className="section__index">03 / Selected work</p>
             <h2 className="section__title" id="work-title">Projects and the systems behind them</h2>
           </div>
           <a href="https://github.com/Suyash-666" target="_blank" rel="noopener noreferrer" className="text-link">All repositories <span aria-hidden="true">↗</span></a>
-        </div>
+        </Reveal>
         <div className="project-list">
           {PROJECTS.map((project, index) => (
-            <article className={`project${project.featured ? ' project--featured' : index % 2 === 0 ? ' project--reverse' : ''}`} key={project.name}>
-              <div className="project__number">{String(index + 1).padStart(2, '0')}</div>
-              <div className="project__main">
-                <h3>{project.name}</h3>
-                {project.desc && <p className="project__desc">{project.desc}</p>}
-                {project.results && (
-                  <dl className="project__results">
-                    {project.results.map((result) => (
-                      <div key={result.label}><dt>{result.label}</dt><dd>{result.value}</dd></div>
-                    ))}
-                  </dl>
-                )}
-                <ProjectLinks project={project} />
-              </div>
-              <div className="project__meta">
-                {project.year && <span className="project__year">{project.year}</span>}
-                {project.stack.length > 0 && (
-                  <ul className="project__stack" aria-label={`${project.name} technologies`}>
-                    {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
-                  </ul>
-                )}
-              </div>
-            </article>
+            <Reveal key={project.name} delay={index * 120}>
+              <article className="project glass spot">
+                <div className="project__main">
+                  <p className="project__number">{String(index + 1).padStart(2, '0')} · {project.year}</p>
+                  <h3>{project.name}</h3>
+                  <p className="project__desc">{project.desc}</p>
+                  <ProjectLinks project={project} />
+                </div>
+                <ul className="project__stack" aria-label={`${project.name} technologies`}>
+                  {project.stack.map((technology) => <li className="pill" key={technology}>{technology}</li>)}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

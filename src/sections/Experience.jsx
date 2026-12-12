@@ -1,6 +1,7 @@
+import { Reveal } from '../components/motion.jsx';
+
 const ROLES = [
   {
-    index: '01',
     period: 'Sep 2026 — now',
     company: 'Sankar Group',
     product: 'Surefy · Delhi',
@@ -14,7 +15,6 @@ const ROLES = [
     ],
   },
   {
-    index: '02',
     period: 'Jun — Sep 2026',
     company: 'CommuSync',
     product: 'QualiFire · Noida',
@@ -31,30 +31,31 @@ const ROLES = [
 
 export default function Experience() {
   return (
-    <section className="section section--ruled" id="experience" aria-labelledby="experience-title">
+    <section className="section" id="experience" aria-labelledby="experience-title">
       <div className="container">
-        <div className="section__heading-row">
+        <Reveal className="section__heading-row">
           <div>
             <p className="section__index">02 / Experience</p>
             <h2 className="section__title" id="experience-title">Building features in active products</h2>
           </div>
           <p className="section__intro">Internships in communication software and recruitment workflows</p>
-        </div>
+        </Reveal>
         <div className="experience-list">
-          {ROLES.map((role) => (
-            <article className="experience" key={role.index}>
-              <div className="experience__index">{role.index}</div>
-              <div className="experience__company">
-                <h3>{role.company}</h3>
-                <p>{role.product}</p>
-                <span>{role.period}</span>
-              </div>
-              <div className="experience__detail">
-                <h4>{role.role}</h4>
-                <p className="experience__summary">{role.summary}</p>
-                <ul>{role.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-              </div>
-            </article>
+          {ROLES.map((role, index) => (
+            <Reveal key={role.company} delay={index * 120}>
+              <article className="experience glass spot">
+                <div className="experience__company">
+                  <span className="pill">{role.period}</span>
+                  <h3>{role.company}</h3>
+                  <p>{role.product}</p>
+                </div>
+                <div className="experience__detail">
+                  <h4>{role.role}</h4>
+                  <p className="experience__summary">{role.summary}</p>
+                  <ul>{role.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
