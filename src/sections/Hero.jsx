@@ -45,7 +45,7 @@ export default function Hero() {
           PostgreSQL data, realtime workflows, and React interfaces.
         </p>
         <div className="hero__actions hero-enter hero-enter--actions">
-          <a href="#work" className="button button--dark">Explore projects <span aria-hidden="true">↘</span></a>
+          <a href="#work" className="button button--lg">Explore projects <span aria-hidden="true">↘</span></a>
           <a href={`${import.meta.env.BASE_URL}resume.pdf`} className="hero__resume" target="_blank" rel="noopener noreferrer">View resume <span aria-hidden="true">↗</span></a>
         </div>
       </div>
