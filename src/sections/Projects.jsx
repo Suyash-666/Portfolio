@@ -1,26 +1,9 @@
 const PROJECTS = [
   {
-    name: 'WindSight',
-    year: '2026',
-    desc: 'A UK wind generation forecast accuracy dashboard comparing January 2026 Elexon BMRS forecasts with actual generation. Reports MAE, RMSE, and forecast bias, including accuracy by lead time.',
-    stack: ['React', 'TypeScript', 'Vite', 'Recharts', 'Python', 'FastAPI', 'Pandas', 'NumPy', 'Elexon BMRS API', 'Docker Compose', 'Nginx'],
-    results: [
-      { label: 'Matched hours', value: '744' },
-      { label: 'Mean absolute error', value: '2,142.12 MW' },
-      { label: 'Forecast bias', value: '+1,851.90 MW' },
-    ],
-    href: 'https://wind-sight-zeta.vercel.app/',
-    extraLinks: [
-      { label: 'Vercel project', href: 'https://vercel.com/suyash-666-projects/wind-sight' },
-      { label: 'GitHub repository', href: 'https://github.com/Suyash-666/WindSight' },
-    ],
-    featured: true,
-  },
-  {
     name: 'SYNC — AI-Powered Academic Productivity Platform',
     year: '2025',
-    desc: 'Academic platform for assignments, attendance, notes, placement preparation, study assistance, analytics, and collaborative study rooms. Built with realtime synchronization, Row-Level Security, role-based access, database migrations, Groq LLM integration, and JWT authentication.',
-    stack: ['React', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Socket.IO', 'Groq AI'],
+    desc: 'AI-powered academic productivity platform combining assignments, attendance, notes, placement preparation, study assistance, analytics, and collaborative study rooms. Engineered real-time synchronization, Row-Level Security, role-based access control, and database migration architecture, integrating Groq LLM and JWT authentication with production deployment.',
+    stack: ['React', 'Node.js', 'Express', 'Supabase', 'PostgreSQL', 'Socket.IO', 'Groq LLM'],
     href: 'https://sync-one-beige.vercel.app/',
     extraLinks: [
       { label: 'GitHub repository', href: 'https://github.com/suyash-666/SYNC' },
@@ -30,31 +13,10 @@ const PROJECTS = [
   {
     name: 'ConnectCall — Real-Time Video Conferencing',
     year: '2025',
-    desc: 'Full-mesh WebRTC meeting platform for up to six participants, with glare-free handshakes, sub-second peer-to-peer media latency, chat, reactions, raise hand, screen sharing, AI background blur, and recording. Includes 10 PostgreSQL migrations, row-level security, and SECURITY DEFINER RPCs for multi-tenant rooms, scheduled meetings, waiting rooms, and host analytics.',
-    stack: ['Next.js', 'TypeScript', 'NestJS', 'WebRTC', 'Socket.IO', 'Supabase', 'PostgreSQL', 'TensorFlow.js'],
+    desc: 'Full-mesh WebRTC meeting platform supporting up to six concurrent participants, with glare-free handshakes, sub-second P2P media latency, chat, reactions, raise-hand, and screen sharing. Designed 10 PostgreSQL migrations with RLS policies and SECURITY DEFINER RPCs for multi-tenant rooms, scheduled meetings, host-gated waiting rooms, and host analytics; added AI background blur and recording.',
+    stack: ['Next.js', 'TypeScript', 'NestJS', 'WebRTC', 'Socket.IO', 'Supabase', 'PostgreSQL'],
     href: 'https://video-calling-sable.vercel.app',
     extraLinks: [{ label: 'GitHub repository', href: 'https://github.com/Suyash-666/video-calling' }],
-  },
-  {
-    name: 'ML Healthcare System',
-    year: '2024',
-    desc: 'A recommendation engine that suggests care pathways from patient symptoms. Data, model, API, and interface.',
-    stack: ['Python', 'Flask', 'scikit-learn', 'Tailwind'],
-    href: 'https://medical-recommendation-system-f037.onrender.com',
-  },
-  {
-    name: 'Expense Tracker',
-    year: '2024',
-    desc: 'A personal finance app for categorized spending and monthly trends, with a dashboard for tracking expenses.',
-    stack: ['React', 'Firebase', 'Charts', 'PWA'],
-    href: 'https://suyash-666.github.io/finance-tracker/',
-  },
-  {
-    name: 'Portfolio',
-    year: '2026',
-    desc: 'Portfolio website built with Vite, React, and CSS variables.',
-    stack: ['Vite', 'React', 'CSS variables', 'Inter', 'Instrument Serif'],
-    href: 'https://github.com/Suyash-666/Portfolio',
   },
 ];
 
