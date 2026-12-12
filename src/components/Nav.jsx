@@ -10,15 +10,7 @@ const LINKS = [
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [stuck, setStuck] = useState(false);
   const [active, setActive] = useState('');
-
-  useEffect(() => {
-    const onScroll = () => setStuck(window.scrollY > 40);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const targets = LINKS.map((link) => document.querySelector(link.href)).filter(Boolean);
@@ -35,7 +27,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`nav${stuck ? ' nav--stuck' : ''}`} id="top">
+    <header className="nav" id="top">
       <div className="container nav__inner">
         <Logo />
         <nav className="nav__links" aria-label="Primary">

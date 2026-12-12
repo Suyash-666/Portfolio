@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from '../lib/gsap.js';
 import { Reveal } from '../components/motion.jsx';
 
 const ROLES = [
@@ -30,34 +32,57 @@ const ROLES = [
 ];
 
 export default function Experience() {
+  const root = useRef(null);
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
+      // The rail draws itself as the reader moves down the career.
+      gsap.fromTo('.timeline__fill', { scaleY: 0 }, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '.timeline', start: 'top 62%', end: 'bottom 62%', scrub: 0.4 },
+      });
+      gsap.utils.toArray('.timeline__item').forEach((item) => {
+        const pick = (selector) => item.querySelectorAll(selector);
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 62%',
+          onEnter: () => item.classList.add('is-active'),
+          onLeaveBack: () => item.classList.remove('is-active'),
+        });
+        gsap.timeline({ scrollTrigger: { trigger: item, start: 'top 74%', once: true } })
+          .from(pick('.timeline__company-in'), { yPercent: 115, duration: 1.1, ease: 'expo.out' })
+          .from(pick('.timeline__period, .timeline__product, .timeline__role, .timeline__summary'), { y: 18, opacity: 0, stagger: 0.08 }, '-=0.8')
+          .from(pick('.timeline__list li'), { y: 16, opacity: 0, duration: 0.7, stagger: 0.09 }, '-=0.5');
+      });
+    });
+    return () => mm.revert();
+  }, { scope: root });
+
   return (
-    <section className="section" id="experience" aria-labelledby="experience-title">
+    <section className="section" id="experience" aria-labelledby="experience-title" ref={root}>
       <div className="container">
-        <Reveal className="section__heading-row">
-          <div>
-            <p className="section__index">02 / Experience</p>
-            <h2 className="section__title" id="experience-title">Building features in active products</h2>
-          </div>
-          <p className="section__intro">Internships in communication software and recruitment workflows</p>
+        <Reveal className="heading">
+          <p className="eyebrow">02 / Experience</p>
+          <h2 className="heading__title" id="experience-title">Building features in active products</h2>
         </Reveal>
-        <div className="experience-list">
-          {ROLES.map((role, index) => (
-            <Reveal key={role.company} delay={index * 120}>
-              <article className="experience glass spot">
-                <div className="experience__company">
-                  <span className="pill">{role.period}</span>
-                  <h3>{role.company}</h3>
-                  <p>{role.product}</p>
-                </div>
-                <div className="experience__detail">
-                  <h4>{role.role}</h4>
-                  <p className="experience__summary">{role.summary}</p>
-                  <ul>{role.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-                </div>
-              </article>
-            </Reveal>
+        <ol className="timeline">
+          <li className="timeline__rail" aria-hidden="true"><span className="timeline__fill" /></li>
+          {ROLES.map((role) => (
+            <li className="timeline__item" key={role.company}>
+              <span className="timeline__node" aria-hidden="true" />
+              <p className="timeline__period">{role.period}</p>
+              <div className="timeline__body">
+                <h3 className="timeline__company"><span className="timeline__company-mask"><span className="timeline__company-in">{role.company}</span></span></h3>
+                <p className="timeline__product">{role.product}</p>
+                <p className="timeline__role">{role.role}</p>
+                <p className="timeline__summary">{role.summary}</p>
+                <ul className="timeline__list">{role.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
